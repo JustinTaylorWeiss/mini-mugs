@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starbucks Mini Mug Checklist</title>
+<meta name="claude:search" content="A collector's checklist of Starbucks 2 oz mini mug ornaments across the Discovery, Been There and You Are Here series. Filter the table by have, need, to buy or spares, by series and by region, search by name, tap a row to mark a mug as owned, flag mugs to buy, and add or remove mugs. A clean green and white tracker table, like a want list or collection inventory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: summary strip, sticky filter bar, one dense scannable table; rows are the tap target. */
+:root{--bg:#f3f6f2;--surface:#fff;--ink:#15221b;--muted:#5b6a61;--line:#d9e1da;--accent:#0e6a48;--accent-soft:#dcefe5;--d:#8a5a00;--d-bg:#fbeecb;--b:#a3382a;--b-bg:#fbe1dc;--y:#1f4f9c;--y-bg:#dfe9fb;--warn:#8a5a00;
+--display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1512;--surface:#18211c;--ink:#e9f0eb;--muted:#9aaba1;--line:#2b3830;--accent:#55c796;--accent-soft:#1c3a2d;--d:#f1c463;--d-bg:#3a2f12;--b:#f39a8c;--b-bg:#40201b;--y:#9dbdf5;--y-bg:#1b2b4a;--warn:#f1c463}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1512;--surface:#18211c;--ink:#e9f0eb;--muted:#9aaba1;--line:#2b3830;--accent:#55c796;--accent-soft:#1c3a2d;--d:#f1c463;--d-bg:#3a2f12;--b:#f39a8c;--b-bg:#40201b;--y:#9dbdf5;--y-bg:#1b2b4a;--warn:#f1c463}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+h1{font:800 clamp(28px,7vw,40px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lede{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.sum-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.sum-top span{color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.by{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.by b{color:var(--ink);font-weight:600}
+</style>
+<header>
+  <h1>Starbucks Mini Mug Checklist</h1>
+  <p class="lede">Every 2 oz ornament mug I could confirm across the three modern series, with your collection marked. Tap a row to switch it between have and need.</p>
+</header>
+<section class="sum" aria-label="Collection summary">
+  <div class="sum-top"><div class="big" id="haveN"></div><span id="haveOf"></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="by" id="bySeries"></div>
+</section>
+
+<style>
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 180px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+select{padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);flex:1 1 auto}
+.seg button{flex:1;border:0;background:none;padding:9px 4px;font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.link{border:0;background:none;color:var(--accent);font-size:14px;padding:0;cursor:pointer;text-decoration:underline}
+</style>
+<section class="filters" aria-label="Filters">
+  <div class="row">
+    <div class="seg" id="status" role="group" aria-label="Status">
+      <button data-v="all" aria-pressed="true">All</button>
+      <button data-v="have" aria-pressed="false">Have</button>
+      <button data-v="need" aria-pressed="false">Need</button>
+      <button data-v="buy" aria-pressed="false">To buy</button>
+      <button data-v="dup" aria-pressed="false">Spares</button>
+    </div>
+  </div>
+  <div class="row">
+    <input id="q" type="search" placeholder="Search a place" aria-label="Search by name">
+    <select id="region" aria-label="Region"></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="name">Sort: Name</option>
+      <option value="series">Sort: Series</option>
+      <option value="region">Sort: Region</option>
+    </select>
+  </div>
+  <div class="row" id="series" role="group" aria-label="Series"></div>
+  <div class="row"><span class="count" id="count"></span><button class="link" id="reset" type="button">Clear filters</button><button class="link" id="editBtn" type="button" aria-expanded="false">Add or remove mugs</button></div>
+</section>
+
+<section class="edit" id="editPanel" hidden aria-label="Add or remove mugs">
+  <h2>Add a mug</h2>
+  <form id="addForm">
+    <input id="addName" type="text" placeholder="Place name, e.g. Lisbon" aria-label="Mug name" maxlength="60">
+    <select id="addSeries" aria-label="Series"></select>
+    <select id="addRegion" aria-label="Region"></select>
+    <select id="addType" aria-label="Type"><option>City</option><option>State</option><option>Province</option><option>Country</option><option>Park</option><option>Other</option></select>
+    <button class="btn" type="submit">Add mug</button>
+  </form>
+  <div id="addMsg" role="status"></div>
+  <p>To remove a mug, tap the red × on its row below. <button class="link" id="restore" type="button" hidden></button></p>
+</section>
+
+<style>
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font:600 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tr.have{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.c-check{width:44px;padding-right:0}
+.tick{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0}
+.have .tick{background:var(--accent);border-color:var(--accent)}
+.tick svg{width:14px;height:14px;stroke:var(--surface);stroke-width:3;fill:none;opacity:0}
+.have .tick svg{opacity:1}
+.name{font-weight:600}
+.meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.tag.dup{color:var(--accent)}
+.tag.q{color:var(--warn)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.D{color:var(--d);background:var(--d-bg)}.pill.B{color:var(--b);background:var(--b-bg)}.pill.Y{color:var(--y);background:var(--y-bg)}
+.c-series{text-align:right;width:1%}
+.c-buy{width:38px;padding-left:4px;padding-right:4px;text-align:center}
+.act{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:inline-grid;place-items:center;cursor:pointer;padding:0;color:var(--muted);font-size:18px;line-height:1}
+.act svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none}
+.act.on{background:var(--d-bg);border-color:var(--d);color:var(--d)}
+.act.rm{color:var(--b);border-color:var(--b)}
+.tag.buy{color:var(--d)}
+.tag.mine{color:var(--muted)}
+.edit{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.edit h2{font:600 18px/1.2 var(--display);margin:0}
+.edit p{margin:0;font-size:14px;color:var(--muted)}
+.edit form{display:flex;gap:8px;flex-wrap:wrap}
+.edit input{flex:1 1 100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.edit select{flex:1 1 30%}
+.btn{border:0;border-radius:10px;background:var(--accent);color:var(--surface);font-weight:600;padding:10px 16px;cursor:pointer}
+#addMsg{font-size:14px;color:var(--b);min-height:1.2em}
+.wide{display:none}
+@media (min-width:620px){.wide{display:table-cell}.meta .m-region{display:none}}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.notes{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.notes p{margin:0}
+.notes b{color:var(--ink)}
+</style>
+<section class="tbl">
+  <table>
+    <thead><tr><th class="c-check"><span aria-label="Have">✓</span></th><th>Mug</th><th class="wide">Region</th><th class="wide">Type</th><th class="c-buy" id="actHead">Buy</th><th class="c-series">Series</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>No mugs match these filters.</div>
+</section>
+
+<section class="notes">
+  <p><b>How to read the tags.</b> <span class="tag dup" style="margin-left:0">×2</span> or <span class="tag dup" style="margin-left:0">×3</span> is how many of that mug you have. Series for your mugs are the ones you read out. <span class="tag q" style="margin-left:0">unconfirmed</span> means I believe the mug exists but could not confirm it in a source.</p>
+  <p><b>Coverage.</b> The list covers Discovery (2024 on), Been There (2018 on) and You Are Here (2013 on) ornaments found in collector indexes. It is not guaranteed complete: older You Are Here releases and Been There city mugs have the most gaps.</p>
+  <p><b>Your changes.</b> Tap a row to switch have and need, or tap the bag to mark a mug to buy. Everything you change, including mugs you add or remove, is remembered in this browser only, so it will not show on another phone or computer.</p>
+</section>
+</div>
+
+<script>
+(function(){
+var SER={D:"Discovery",B:"Been There",Y:"You Are Here"};
+var REG={US:"United States",CA:"Canada",EU:"Europe",AS:"Asia & Pacific",ME:"Middle East",TP:"Theme parks",TH:"Fan collections"};
+var M=[];
+// markers after a name: ! = on your list, + = duplicate, ? = unconfirmed
+function add(s,r,t,list){list.split("|").forEach(function(raw){
+  var m=raw.match(/^(.*?)([!+?]*)$/),n=m[1],f=m[2];
+  M.push({id:s+"|"+n,s:s,r:r,t:t,n:n,own:f.indexOf("!")>-1,dup:f.split("+").length-1,unc:f.indexOf("?")>-1});
+});}
+add("D","US","State","Alabama|Alaska|Arizona!|Arkansas|California!|Connecticut|Delaware!|Florida!+|Georgia|Hawaii|Illinois!|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine!|Massachusetts|Michigan|Minnesota|Missouri|Montana|Nevada|New Hampshire|New Jersey!+|New York!|North Carolina|North Dakota|Oregon|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Virginia|Washington|Wisconsin!");
+add("D","US","City","Atlanta|Atlantic City!|Austin|Baltimore|Boston|Cambridge|Cape Cod|Charleston|Chicago|Denver|Jacksonville|Kansas City|Lake Tahoe|Las Vegas!|Los Angeles|Miami!|Monterey|Nashville|New Orleans|New York City!|Orange County!|Orlando!|Palm Springs|Philadelphia!|Portland|San Diego|San Francisco|Savannah|Seattle|St. Louis|The Florida Keys!|Twin Cities|Washington, D.C.");
+add("D","CA","Country","Canada!+");
+add("D","CA","Province","Alberta|Atlantic Canada|British Columbia|Manitoba|Ontario!+|Québec");
+add("D","CA","City","Montréal|Niagara Falls|Niagara-on-the-Lake|Toronto!|Vancouver!|Whistler!");
+add("D","AS","Country","Korea");
+add("D","TP","Park","Disneyland Park!|Disney California Adventure!|Magic Kingdom!|Epcot!|Disney's Hollywood Studios!|Disney's Animal Kingdom!|Universal Orlando Resort!|Universal Studios Hollywood|Universal Epic Universe!");
+add("D","TH","Wicked","Munchkinland|Emerald City|Shiz University");
+add("D","TH","Star Wars","Tatooine");
+add("B","US","State","Alabama|Alaska|Alaska (v2)|Arizona|Arkansas|California|Colorado|Connecticut!|Delaware|Florida|Georgia|Hawaii?|Idaho|Illinois|Illinois (v2)|Indiana|Iowa|Kansas|Kentucky|Louisiana|Louisiana (v2)|Maine|Maryland|Massachusetts|Michigan|Michigan (v2)|Minnesota|Mississippi|Mississippi (v2)|Missouri|Montana?|Nebraska|Nevada!|New Hampshire|New Jersey|New Mexico|New York?|North Carolina|North Dakota|Ohio|Oklahoma|Oklahoma (v2)|Oregon|Pennsylvania|Pennsylvania (v2)|Rhode Island|South Carolina!|South Dakota|Tennessee?|Texas?|Utah!|Vermont!|Virginia?|Washington?|West Virginia|Wisconsin|Wyoming");
+add("B","US","City","Houston|Miami|Pike Place Market|Seattle|Washington, D.C.?");
+add("B","CA","City","Niagara Falls|Vancouver");
+add("B","AS","Country","Australia|Australia (v2)|Brunei|Cambodia|China|Korea|Laos|Macau|New Zealand|Singapore|Taiwan|Vietnam");
+add("B","AS","City","Bangkok|Guangzhou|Hangzhou|Harbin|Hefei|Jinan|Kuala Lumpur|Kunming|Luang Prabang|Malacca|Melbourne|Penang|Phnom Penh|Sabah|Sarawak|Shanghai|Shenyang|Taichung|Tainan|Taipei|Tianjin|Wuxi|Xi'an|Yantai");
+add("B","TP","Park","Magic Kingdom?|Epcot?|Disney's Hollywood Studios?|Disney's Animal Kingdom?|Disneyland Park?|Disney California Adventure?|Universal Orlando Resort");
+add("B","TH","Marvel","Wakanda");
+add("B","TH","Star Wars","Star Wars planets (set of 12)");
+add("Y","US","State","Alaska|California!|Florida!|New York|North Carolina!|Oregon|Washington");
+add("Y","US","City","Boston!|Charlotte|Chicago!|Denver|Las Vegas|Los Angeles!|Pike Place Market!|San Diego|San Francisco!|Seattle!|Waikiki|Washington, D.C.!");
+add("Y","CA","Country","Canada|Canada (Green Trees)");
+add("Y","CA","City","Calgary|Toronto|Vancouver");
+add("Y","EU","Country","Austria|Bulgaria|Cyprus|Czech Republic!|England!|France!|France (Christmas)|Germany!|Greece|Hungary!++|Italy!|Italia|Malta|Netherlands|Norway (Christmas)|Romania|Russia (Christmas)|Scotland!|Scotland (Christmas)|Slovakia!|Spain!+|Sweden|Sweden (Christmas)|Switzerland|Turkey (Christmas)|Türkiye");
+add("Y","EU","City","Amsterdam|Berlin!+|Bratislava!|Istanbul|Karlovy Vary|Krakow|London|Paris|Prague|Vienna!|Warsaw");
+add("Y","ME","Country","Bahrain|Jordan|Kuwait|Qatar|United Arab Emirates");
+add("Y","AS","Country","Cambodia|Japan|Japan (Spring edition)|Kazakhstan|Thailand");
+add("Y","AS","City","Baku|Chiang Mai|Da Nang|Hanoi|Ho Chi Minh City|Ho Chi Minh City (v2)|Hoi An|Nha Trang|Pattaya|Phnom Penh|Phu Quoc|Phuket|Puer|Samui|Siem Reap");
+add("Y","TP","Park","Disney's Hollywood Studios|Disney's Hollywood Studios (v2)");
+
+// series is a guess when an owned place also exists as an unowned row in another series
+var byName={};M.forEach(function(m){(byName[m.n]=byName[m.n]||[]).push(m);});
+M.forEach(function(m){m.guess=false;});
+
+var KEY="miniMugs.v1",ov={};
+try{ov=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){ov={};}
+function has(m){return m.id in ov?!!ov[m.id]:m.own;}
+var KEY2="miniMugs.extra.v1",ex={buy:{},removed:{},custom:[]};
+try{var p=JSON.parse(localStorage.getItem(KEY2)||"null");if(p){ex.buy=p.buy||{};ex.removed=p.removed||{};ex.custom=p.custom||[];}}catch(e){}
+ex.custom.forEach(function(c){if(c&&c.n&&SER[c.s]&&REG[c.r]&&!M.some(function(m){return m.id===c.s+"|"+c.n;}))M.push({id:c.s+"|"+c.n,s:c.s,r:c.r,t:c.t||"Other",n:c.n,own:false,dup:0,unc:false,custom:true});});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ov));localStorage.setItem(KEY2,JSON.stringify(ex));}catch(e){}}
+function act(){return M.filter(function(m){return !ex.removed[m.id];});}
+var editing=false;
+var BAG='<svg viewBox="0 0 16 16"><path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.8 5.5V4.2a2.2 2.2 0 014.4 0v1.3"/></svg>';
+
+var st={status:"all",series:{},region:"",q:"",sort:"name"};
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+
+var regSel=$("region");regSel.innerHTML='<option value="">All regions</option>'+Object.keys(REG).map(function(k){return '<option value="'+k+'">'+REG[k]+'</option>';}).join("");
+$("series").innerHTML=Object.keys(SER).map(function(k){return '<button class="chip" type="button" data-s="'+k+'" aria-pressed="false">'+SER[k]+'</button>';}).join("");
+
+function summary(){
+  var A=act(),h=A.filter(has).length;
+  $("haveN").textContent=h;$("haveOf").textContent="of "+A.length+" mini mugs in your collection";
+  $("barFill").style.width=(A.length?100*h/A.length:0).toFixed(1)+"%";
+  $("bySeries").innerHTML=Object.keys(SER).map(function(k){var a=A.filter(function(m){return m.s===k;});return '<span><b>'+a.filter(has).length+'</b> / '+a.length+' '+SER[k]+'</span>';}).join("")+'<span><b>'+A.filter(function(m){return m.dup&&has(m);}).length+'</b> with a spare</span><span><b>'+A.filter(function(m){return ex.buy[m.id]&&!has(m);}).length+'</b> to buy</span>';
+  var nr=M.filter(function(m){return ex.removed[m.id];}).length,rb=$("restore");rb.hidden=!nr;rb.textContent="Restore "+nr+" removed mug"+(nr===1?"":"s");
+}
+function render(){
+  var q=st.q.trim().toLowerCase(),anyS=Object.keys(st.series).some(function(k){return st.series[k];});
+  var list=M.filter(function(m){
+    if(ex.removed[m.id])return false;
+    var h=has(m);
+    if(st.status==="buy"&&(h||!ex.buy[m.id]))return false;
+    if(st.status==="have"&&!h)return false;
+    if(st.status==="need"&&h)return false;
+    if(st.status==="dup"&&!(m.dup&&h))return false;
+    if(anyS&&!st.series[m.s])return false;
+    if(st.region&&m.r!==st.region)return false;
+    if(q&&(m.n+" "+m.t+" "+REG[m.r]+" "+SER[m.s]).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  var so="DBY",ro=Object.keys(REG);
+  list.sort(function(a,b){
+    var c=0;
+    if(st.sort==="series")c=so.indexOf(a.s)-so.indexOf(b.s);
+    if(st.sort==="region")c=ro.indexOf(a.r)-ro.indexOf(b.r);
+    return c||a.n.localeCompare(b.n)||so.indexOf(a.s)-so.indexOf(b.s);
+  });
+  $("rows").innerHTML=list.map(function(m){
+    var h=has(m),tags="";
+    if(m.dup&&h)tags+='<span class="tag dup">×'+(m.dup+1)+'</span>';
+    if(m.guess&&h)tags+='<span class="tag q">series?</span>';
+    if(m.unc)tags+='<span class="tag q">unconfirmed</span>';
+    var b=!h&&!!ex.buy[m.id];
+    if(b)tags+='<span class="tag buy">to buy</span>';
+    if(m.custom)tags+='<span class="tag mine">added</span>';
+    var cell=editing?'<button class="act rm" type="button" data-act="rm" aria-label="Remove '+esc(m.n)+", "+SER[m.s]+'">×</button>':(h?'':'<button class="act'+(b?" on":"")+'" type="button" data-act="buy" aria-pressed="'+b+'" aria-label="To buy: '+esc(m.n)+", "+SER[m.s]+'">'+BAG+'</button>');
+    return '<tr class="'+(h?"have":"")+'" data-id="'+esc(m.id)+'"><td class="c-check"><button class="tick" type="button" aria-pressed="'+h+'" aria-label="'+(h?"Have ":"Need ")+esc(m.n)+", "+SER[m.s]+'"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></td><td><div class="name">'+esc(m.n)+tags+'</div><div class="meta"><span class="m-region">'+REG[m.r]+' · </span>'+m.t+'</div></td><td class="wide">'+REG[m.r]+'</td><td class="wide">'+m.t+'</td><td class="c-buy">'+cell+'</td><td class="c-series"><span class="pill '+m.s+'">'+SER[m.s]+'</span></td></tr>';
+  }).join("");
+  $("empty").hidden=list.length>0;
+  $("count").textContent="Showing "+list.length+" of "+act().length;
+  $("actHead").textContent=editing?"Remove":"Buy";
+  summary();
+}
+$("rows").addEventListener("click",function(e){
+  var tr=e.target.closest("tr");if(!tr)return;
+  var m=M.filter(function(x){return x.id===tr.getAttribute("data-id");})[0];if(!m)return;
+  var a=e.target.closest("[data-act]");
+  if(a&&a.dataset.act==="buy"){if(ex.buy[m.id])delete ex.buy[m.id];else ex.buy[m.id]=1;}
+  else if(a&&a.dataset.act==="rm"){
+    if(m.custom){M.splice(M.indexOf(m),1);ex.custom=ex.custom.filter(function(c){return c.s+"|"+c.n!==m.id;});delete ov[m.id];}
+    else ex.removed[m.id]=1;
+    delete ex.buy[m.id];
+  }
+  else if(editing)return;
+  else{var nv=!has(m);if(nv===m.own)delete ov[m.id];else ov[m.id]=nv;if(nv)delete ex.buy[m.id];}
+  save();render();
+});
+$("addSeries").innerHTML=Object.keys(SER).map(function(k){return '<option value="'+k+'">'+SER[k]+'</option>';}).join("");
+$("addRegion").innerHTML=Object.keys(REG).map(function(k){return '<option value="'+k+'">'+REG[k]+'</option>';}).join("");
+$("editBtn").addEventListener("click",function(){editing=!editing;$("editPanel").hidden=!editing;this.setAttribute("aria-expanded",editing);this.textContent=editing?"Done editing":"Add or remove mugs";render();});
+$("restore").addEventListener("click",function(){ex.removed={};save();render();});
+$("addForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=$("addName").value.trim().replace(/[|!+?]+$/,""),s=$("addSeries").value,r=$("addRegion").value,t=$("addType").value,id=s+"|"+n,msg=$("addMsg");
+  if(!n){msg.textContent="Type the place name first.";return;}
+  var hit=M.filter(function(m){return m.id.toLowerCase()===id.toLowerCase();})[0];
+  if(hit&&!ex.removed[hit.id]){msg.textContent=n+" is already in the "+SER[s]+" list.";return;}
+  if(hit){delete ex.removed[hit.id];}
+  else{ex.custom.push({n:n,s:s,r:r,t:t});M.push({id:id,s:s,r:r,t:t,n:n,own:false,dup:0,unc:false,custom:true});}
+  $("addName").value="";msg.textContent="";st.q=n;$("q").value=n;save();render();
+});
+$("status").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.status=b.dataset.v;sync();render();});
+$("series").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.series[b.dataset.s]=!st.series[b.dataset.s];sync();render();});
+$("q").addEventListener("input",function(e){st.q=e.target.value;render();});
+regSel.addEventListener("change",function(e){st.region=e.target.value;render();});
+$("sort").addEventListener("change",function(e){st.sort=e.target.value;render();});
+$("reset").addEventListener("click",function(){st.status="all";st.series={};st.region="";st.q="";$("q").value="";regSel.value="";sync();render();});
+function sync(){
+  [].forEach.call($("status").children,function(b){b.setAttribute("aria-pressed",b.dataset.v===st.status);});
+  [].forEach.call($("series").children,function(b){b.setAttribute("aria-pressed",!!st.series[b.dataset.s]);});
+}
+render();
+})();
+</script>
+</body>
+</html>
